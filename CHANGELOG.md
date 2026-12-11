@@ -4,6 +4,10 @@ Versions follow ADR-038 (`YYYY.N.N`, own line). Older builds were `dev`.
 
 ## [Unreleased]
 
+- Go 1.26.12 (it was 1.26.11): fixes GO-2026-7037, GO-2026-7049,
+  GO-2026-7051 and GO-2026-7052 in `net/http`, and GO-2026-7039 in
+  `mime/multipart`.
+
 ## [2027.2.25] - 2026-11-23
 
 - One-time DBA operations through fbagent (`/v1/dba/...`, capability

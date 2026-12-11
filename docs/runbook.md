@@ -84,7 +84,7 @@ default: one service per server for all Firebird lines, set up by
 
 ## 4. Get the binaries
 
-Requirements: Go ≥ 1.26.11 (an older Go 1.21+ downloads go1.26.11 by itself on the first build; this needs internet),
+Requirements: Go ≥ 1.26.12 (an older Go 1.21+ downloads go1.26.12 by itself on the first build; this needs internet),
 CGO not needed; Firebird 2.5–5.0; fbagent ≥ 2.67 with the Local API for
 the agent tools (optional); fbagent 3.1.0+ and RCM 2027.5.11+ for the
 cluster tools (optional).

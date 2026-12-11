@@ -90,7 +90,7 @@ chaves de API).
 
 ## 4. Obter os binários
 
-Requisitos: Go ≥ 1.26.11 (um Go mais antigo, 1.21+, baixa o go1.26.11
+Requisitos: Go ≥ 1.26.12 (um Go mais antigo, 1.21+, baixa o go1.26.12
 sozinho na primeira compilação; isso precisa de internet), CGO não é
 necessário; Firebird 2.5–5.0; fbagent ≥ 2.67 com a Local API para as
 ferramentas de agente (opcional); fbagent 3.1.0+ e RCM 2027.5.11+ para as
