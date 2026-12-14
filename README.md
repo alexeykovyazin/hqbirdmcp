@@ -6,7 +6,7 @@ databases as a DBA: monitoring, backups and verified restores, SQL/DDL/DCL,
 security, indexes, migrations and a scheduler, across Firebird 2.5–5.0.
 Every mutating call passes a tiered policy engine and a **human confirmation
 gate** before it touches the database, and every decision is written to a
-hash-chained audit log. 130 tools in total (62 read-only, 46 Tier 1, 21
+hash-chained audit log. 137 tools in total (67 read-only, 48 Tier 1, 21
 Tier 2, 1 disabled-by-design Tier 3), including the fbagent bridge
 ([docs/agent-bridge.md](docs/agent-bridge.md)) with its one-time DBA
 operations, the HQbird cluster tools

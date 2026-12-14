@@ -115,6 +115,15 @@ func SystemTools() []ToolMeta {
 		{Name: "fb_agent_dba_check", Tier: 0, Scope: "instance"}, // POST, but changes nothing
 		{Name: "fb_agent_dba_output", Tier: 0, Scope: "instance"},
 		{Name: "fb_agent_dba_cancel", Tier: 1, Scope: "instance"},
+		// Users, roles and rights through fbagent (/v1/db-rights/...): a plan
+		// changes no database; an apply is approved out of band by a person.
+		{Name: "fb_agent_rights_targets", Tier: 0, Scope: "instance"},
+		{Name: "fb_agent_rights_grantees", Tier: 0, Scope: "instance"},
+		{Name: "fb_agent_rights_grid", Tier: 0, Scope: "instance"},
+		{Name: "fb_agent_rights_plan", Tier: 0, Scope: "instance"}, // POST, but changes no database
+		{Name: "fb_agent_rights_runs", Tier: 0, Scope: "instance"},
+		{Name: "fb_agent_rights_cancel", Tier: 1, Scope: "instance"},
+		{Name: "fb_agent_rights_apply", Tier: 1, Scope: "instance"}, // out of band only, for every identity
 		{Name: "fb_agent_dba_run", Tier: 1, Scope: "instance"}, // dynamic: read/normal 1, disruptive 2, destructive 3, critical refused
 		{Name: "fb_agent_restart", Tier: 2, Scope: "instance"},
 		{Name: "fb_agent_stop", Tier: 2, Scope: "instance"},

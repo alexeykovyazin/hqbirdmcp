@@ -54,8 +54,8 @@ Per-tool reference (args, tiers, confirmation channels):
 
 | Tier | Tools |
 |---|---|
-| 0 (24) | `fb_agent_cluster` (fbagent 3.1.0+), `fb_agent_instances`, `fb_agent_status`, `fb_agent_databases`, `fb_agent_artifact_list`, `fb_agent_artifact_get`, `fb_agent_job_status`, `fb_agent_operation`, `fb_agent_dbaccess`, `fb_agent_dbaccess_check`, `fb_agent_update_status`, `fb_agent_runs`, `fb_agent_license`, `fb_agent_license_request`, `fb_agent_product_update_status`, `fb_agent_discover`, `fb_agent_perf_report`, `fb_agent_backup_config`, `fb_agent_tools_running`, `fb_agent_dba_ops`, `fb_agent_dba_database`, `fb_agent_dba_runs`, `fb_agent_dba_check`, `fb_agent_dba_output` (+ `fb_firebird_log`, instance-scoped, agent optional) |
-| 1 (9) | `fb_agent_job_run` (dynamic), `fb_agent_dba_run` (dynamic: class of the check), `fb_agent_run_cancel`, `fb_agent_dba_cancel`, `fb_agent_license_set`, `fb_agent_config_reload`, `fb_agent_pprof`, `fb_agent_cluster_pairing` (dynamic: `status` is Tier 0), `fb_agent_cluster_rcm` (fbagent 3.1.0+) |
+| 0 (29) | `fb_agent_cluster` (fbagent 3.1.0+), `fb_agent_instances`, `fb_agent_status`, `fb_agent_databases`, `fb_agent_artifact_list`, `fb_agent_artifact_get`, `fb_agent_job_status`, `fb_agent_operation`, `fb_agent_dbaccess`, `fb_agent_dbaccess_check`, `fb_agent_update_status`, `fb_agent_runs`, `fb_agent_license`, `fb_agent_license_request`, `fb_agent_product_update_status`, `fb_agent_discover`, `fb_agent_perf_report`, `fb_agent_backup_config`, `fb_agent_tools_running`, `fb_agent_dba_ops`, `fb_agent_dba_database`, `fb_agent_dba_runs`, `fb_agent_dba_check`, `fb_agent_dba_output`, `fb_agent_rights_targets`, `fb_agent_rights_grantees`, `fb_agent_rights_grid`, `fb_agent_rights_plan`, `fb_agent_rights_runs` (+ `fb_firebird_log`, instance-scoped, agent optional) |
+| 1 (11) | `fb_agent_job_run` (dynamic), `fb_agent_dba_run` (dynamic: class of the check), `fb_agent_run_cancel`, `fb_agent_dba_cancel`, `fb_agent_rights_apply` (out of band only), `fb_agent_rights_cancel`, `fb_agent_license_set`, `fb_agent_config_reload`, `fb_agent_pprof`, `fb_agent_cluster_pairing` (dynamic: `status` is Tier 0), `fb_agent_cluster_rcm` (fbagent 3.1.0+) |
 | 2 (7) | `fb_agent_restart`, `fb_agent_stop`, `fb_agent_start`, `fb_agent_update_apply`, `fb_agent_product_update_apply`, `fb_agent_register`, `fb_agent_config_set` |
 
 Async agent operations (202 → `operation_id`) are polled internally
@@ -83,6 +83,33 @@ agent knows it.
    start and restart stay with `fb_agent_stop`/`start`/`restart`.
 4. `fb_agent_dba_runs` and `fb_agent_dba_output` follow the run;
    `fb_agent_dba_cancel` (Tier 1) stops it.
+
+## Users, roles and rights
+
+The agent can change the roles, the membership and the rights on objects
+in one database or in a group of them (`/v1/db-rights/...`; the agent key
+`dba_ops.allow_rights` switches the changes on). A change has two steps.
+
+1. `fb_agent_rights_targets` lists the databases, the group jobs and the
+   security databases. `fb_agent_rights_grantees` and
+   `fb_agent_rights_grid` show what is granted now.
+2. `fb_agent_rights_plan` (Tier 0) asks the agent for a plan. A plan
+   changes no database: the agent reads every database of the group,
+   works out the exact statements for each one and stores them for 30
+   minutes. A database that cannot take the change is `blocked`, with the
+   reason.
+3. `fb_agent_rights_apply` runs a stored plan. **A person approves it out
+   of band** (the tray or `fbmcp ctl approve`), for every identity: the
+   reply has no token and `fb_confirm` cannot approve it. No maintenance
+   window is needed, because a GRANT stops nothing. The approver sees the
+   databases and the exact statements. The agent checks every database
+   again before it changes it; a database that changed since the plan is
+   left as it is (`changed`).
+4. `fb_agent_rights_runs` follows the run; `fb_agent_rights_cancel`
+   (Tier 1) stops it between two databases.
+
+`fb_grant`, `fb_revoke` and `fb_role_create` stay: they work on one
+registry database over SQL, with the in-band confirmation of Tier 1.
 
 ## Phase 11: discovery, logs, perf reports, job settings
 

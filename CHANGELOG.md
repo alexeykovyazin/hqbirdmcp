@@ -4,6 +4,17 @@ Versions follow ADR-038 (`YYYY.N.N`, own line). Older builds were `dev`.
 
 ## [Unreleased]
 
+- Users, roles and rights through fbagent (`/v1/db-rights/...`), for one
+  database or a group. Tier 0: `fb_agent_rights_targets`,
+  `fb_agent_rights_grantees`, `fb_agent_rights_grid` (the rights of a
+  grantee or the grantees of an object), `fb_agent_rights_plan` (the
+  agent works out and stores the exact statements for every database;
+  changes nothing), `fb_agent_rights_runs`. `fb_agent_rights_apply` runs
+  a stored plan and is approved by a person out of band, for every
+  identity: the reply has no token, `fb_confirm` cannot approve it, and
+  no maintenance window is needed. The approver sees the databases and
+  the exact statements. Tier 1: `fb_agent_rights_cancel`. `fb_grant`,
+  `fb_revoke` and `fb_role_create` stay as they are. 137 tools.
 - Go 1.26.12 (it was 1.26.11): fixes GO-2026-7037, GO-2026-7049,
   GO-2026-7051 and GO-2026-7052 in `net/http`, and GO-2026-7039 in
   `mime/multipart`.

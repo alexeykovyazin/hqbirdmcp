@@ -638,6 +638,7 @@ func registerAgentTools(server *mcp.Server, gt *gatedTools) {
 	registerAgentClusterPairing(server, gt)
 	registerAgentCluster(server, gt)
 	registerAgentDBA(server, gt)
+	registerAgentRights(server, gt)
 }
 
 // agentProductUpdateExec drives POST products/{product}/update/apply and
