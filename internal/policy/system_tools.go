@@ -124,7 +124,7 @@ func SystemTools() []ToolMeta {
 		{Name: "fb_agent_rights_runs", Tier: 0, Scope: "instance"},
 		{Name: "fb_agent_rights_cancel", Tier: 1, Scope: "instance"},
 		{Name: "fb_agent_rights_apply", Tier: 1, Scope: "instance"}, // out of band only, for every identity
-		{Name: "fb_agent_dba_run", Tier: 1, Scope: "instance"}, // dynamic: read/normal 1, disruptive 2, destructive 3, critical refused
+		{Name: "fb_agent_dba_run", Tier: 1, Scope: "instance"},      // dynamic: read/normal 1, disruptive 2, destructive 3, critical refused
 		{Name: "fb_agent_restart", Tier: 2, Scope: "instance"},
 		{Name: "fb_agent_stop", Tier: 2, Scope: "instance"},
 		{Name: "fb_agent_start", Tier: 2, Scope: "instance"},
