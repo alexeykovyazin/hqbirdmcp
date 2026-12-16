@@ -4,6 +4,8 @@ Versions follow ADR-038 (`YYYY.N.N`, own line). Older builds were `dev`.
 
 ## [Unreleased]
 
+## [2027.2.26] - 2026-12-16
+
 - Users, roles and rights through fbagent (`/v1/db-rights/...`), for one
   database or a group. Tier 0: `fb_agent_rights_targets`,
   `fb_agent_rights_grantees`, `fb_agent_rights_grid` (the rights of a
